@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  getProvinces,
   getDistricts,
   getMunicipalities,
+  getDistrictByMunicipality,
 } from "@manavkhadka0/nepal-address";
 import {
   LEVEL_COMPLETED_CHOICES,
@@ -32,14 +32,13 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Calendar } from "@/components/ui/calendar";
-import { ChevronsUpDown } from "lucide-react";
+import { Check, ChevronsUpDown, CalendarIcon } from "lucide-react";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface RosterFiltersProps {
@@ -83,12 +82,29 @@ export function RosterFilters({
   institutionName,
   onInstitutionNameChange,
 }: RosterFiltersProps) {
-  const { allDistricts, allMunicipalities } = useMemo(() => {
-    const provinces = getProvinces();
-    const districts = [...new Set(provinces.flatMap((p) => getDistricts(p)))].sort();
-    const municipalities = [...new Set(districts.flatMap((d) => getMunicipalities(d)))].sort();
-    return { allDistricts: districts, allMunicipalities: municipalities };
+  const [districtOpen, setDistrictOpen] = useState(false);
+  const [municipalityOpen, setMunicipalityOpen] = useState(false);
+
+  const allDistricts = useMemo(() => {
+    return getDistricts().sort();
   }, []);
+
+  const availableMunicipalities = useMemo(() => {
+    if (district) {
+      return getMunicipalities(district).sort();
+    }
+    return getMunicipalities().sort();
+  }, [district]);
+
+  // When district changes, if the selected municipality does not belong to that district, reset it
+  useEffect(() => {
+    if (district && municipality) {
+      const validMunicipalities = getMunicipalities(district);
+      if (!validMunicipalities.includes(municipality)) {
+        onMunicipalityChange("");
+      }
+    }
+  }, [district, municipality, onMunicipalityChange]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -215,16 +231,16 @@ export function RosterFilters({
         <Label className="text-xs font-semibold text-slate-600">
           District
         </Label>
-        <Popover>
+        <Popover open={districtOpen} onOpenChange={setDistrictOpen}>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
               className={cn(
-                "h-8 text-sm justify-between font-normal",
+                "h-8 text-sm justify-between font-normal capitalize",
                 !district && "text-muted-foreground"
               )}
             >
-              {district || "Any district"}
+              <span className="truncate">{district || "Any district"}</span>
               <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
             </Button>
           </PopoverTrigger>
@@ -236,17 +252,36 @@ export function RosterFilters({
                 <CommandGroup>
                   <CommandItem
                     value="Any district"
-                    onSelect={() => onDistrictChange("")}
+                    onSelect={() => {
+                      onDistrictChange("");
+                      setDistrictOpen(false);
+                    }}
                   >
-                    Any district
+                    <span>Any district</span>
+                    <Check
+                      className={cn(
+                        "ml-auto h-4 w-4 shrink-0",
+                        !district ? "opacity-100" : "opacity-0"
+                      )}
+                    />
                   </CommandItem>
                   {allDistricts.map((d) => (
                     <CommandItem
                       key={d}
                       value={d}
-                      onSelect={() => onDistrictChange(d)}
+                      className="capitalize"
+                      onSelect={() => {
+                        onDistrictChange(d);
+                        setDistrictOpen(false);
+                      }}
                     >
-                      {d}
+                      <span className="truncate">{d}</span>
+                      <Check
+                        className={cn(
+                          "ml-auto h-4 w-4 shrink-0",
+                          district === d ? "opacity-100" : "opacity-0"
+                        )}
+                      />
                     </CommandItem>
                   ))}
                 </CommandGroup>
@@ -257,41 +292,79 @@ export function RosterFilters({
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label className="text-xs font-semibold text-slate-600">
-          Municipality
-        </Label>
-        <Popover>
+        <div className="flex items-center justify-between">
+          <Label className="text-xs font-semibold text-slate-600">
+            Municipality
+          </Label>
+          {district && (
+            <span className="text-[10px] text-muted-foreground capitalize">
+              in {district}
+            </span>
+          )}
+        </div>
+        <Popover open={municipalityOpen} onOpenChange={setMunicipalityOpen}>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
               className={cn(
-                "h-8 text-sm justify-between font-normal",
+                "h-8 text-sm justify-between font-normal capitalize",
                 !municipality && "text-muted-foreground"
               )}
             >
-              {municipality || "Any municipality"}
+              <span className="truncate">{municipality || "Any municipality"}</span>
               <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-0" align="start">
             <Command>
-              <CommandInput placeholder="Search municipality..." />
+              <CommandInput
+                placeholder={
+                  district
+                    ? `Search ${district} municipality...`
+                    : "Search municipality..."
+                }
+              />
               <CommandList>
                 <CommandEmpty>No municipality found.</CommandEmpty>
                 <CommandGroup>
                   <CommandItem
                     value="Any municipality"
-                    onSelect={() => onMunicipalityChange("")}
+                    onSelect={() => {
+                      onMunicipalityChange("");
+                      setMunicipalityOpen(false);
+                    }}
                   >
-                    Any municipality
+                    <span>Any municipality</span>
+                    <Check
+                      className={cn(
+                        "ml-auto h-4 w-4 shrink-0",
+                        !municipality ? "opacity-100" : "opacity-0"
+                      )}
+                    />
                   </CommandItem>
-                  {allMunicipalities.map((m) => (
+                  {availableMunicipalities.map((m) => (
                     <CommandItem
                       key={m}
                       value={m}
-                      onSelect={() => onMunicipalityChange(m)}
+                      className="capitalize"
+                      onSelect={() => {
+                        onMunicipalityChange(m);
+                        setMunicipalityOpen(false);
+                        if (m && !district) {
+                          const parentDistrict = getDistrictByMunicipality(m);
+                          if (parentDistrict) {
+                            onDistrictChange(parentDistrict);
+                          }
+                        }
+                      }}
                     >
-                      {m}
+                      <span className="truncate">{m}</span>
+                      <Check
+                        className={cn(
+                          "ml-auto h-4 w-4 shrink-0",
+                          municipality === m ? "opacity-100" : "opacity-0"
+                        )}
+                      />
                     </CommandItem>
                   ))}
                 </CommandGroup>
