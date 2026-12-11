@@ -11,6 +11,7 @@ import { ProfileJobsTable } from "./profile-jobs-table";
 import { CvSections } from "./cv/CvSections";
 import { ProfileInstituteSection } from "./profile-institute-section";
 import { ProfileRosterSection } from "./profile-roster-section";
+import { DeleteAccount } from "@/components/auth/delete-account";
 
 interface ProfileContentProps {
   activeTab: string;
@@ -77,6 +78,8 @@ export function ProfileContent({
 }: ProfileContentProps) {
   const renderContent = () => {
     switch (activeTab) {
+      case "delete-account":
+        return <DeleteAccount />;
       case "wishes":
         if (wishesLoading) {
           return (

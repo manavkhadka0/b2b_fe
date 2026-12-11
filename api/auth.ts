@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/apiClient";
+import { api } from "@/lib/api";
 import {
   ApiResponse,
   ConfirmResetPasswordPayload,
@@ -9,6 +10,9 @@ import {
 } from "@/types/auth";
 
 export const authApi = {
+  deleteAccount: async (userId: number): Promise<void> => {
+    await api.delete(`/api/accounts/users/${userId}/delete/`);
+  },
   requestResetCode: async (
     payload: RequestResetCodePayload
   ): Promise<ApiResponse> => {

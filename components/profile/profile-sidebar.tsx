@@ -9,6 +9,7 @@ import {
   FileText,
   Building2,
   Users,
+  Trash2,
 } from "lucide-react";
 import {
   Select,
@@ -51,7 +52,7 @@ const jobbrizTabs = [
   },
 ];
 
-const allTabs = [...wishesAndOffersTabs, ...jobbrizTabs];
+const allTabs = [...wishesAndOffersTabs, ...jobbrizTabs, { id: "delete-account", label: "Delete account" }];
 
 function getTabLabel(tabId: string): string {
   return allTabs.find((t) => t.id === tabId)?.label ?? tabId;
@@ -114,6 +115,12 @@ export function ProfileSidebar({
               <span className="flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-indigo-600" />
                 Institute
+              </span>
+            </SelectItem>
+            <SelectItem value="delete-account">
+              <span className="flex items-center gap-2 text-red-600">
+                <Trash2 className="w-4 h-4" />
+                Delete account
               </span>
             </SelectItem>
           </SelectContent>
@@ -187,6 +194,17 @@ export function ProfileSidebar({
             })}
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => onTabChange("delete-account")}
+          className={cn(
+            "flex items-center gap-3 rounded-lg px-4 py-3 text-left text-sm text-red-600",
+            activeTab === "delete-account" ? "bg-red-50 font-semibold" : "hover:bg-red-50",
+          )}
+        >
+          <Trash2 className="h-5 w-5" />
+          Delete account
+        </button>
       </nav>
     </div>
   );

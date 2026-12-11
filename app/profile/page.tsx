@@ -32,7 +32,7 @@ import {
 } from "@/services/institute";
 import type { Institute } from "@/types/institute";
 
-const VALID_TABS = ["wishes", "offers", "my-jobs", "applied-jobs", "cv", "roster", "institute"] as const;
+const VALID_TABS = ["wishes", "offers", "my-jobs", "applied-jobs", "cv", "roster", "institute", "delete-account"] as const;
 type TabId = (typeof VALID_TABS)[number];
 
 function isValidTab(tab: string | null): tab is TabId {
