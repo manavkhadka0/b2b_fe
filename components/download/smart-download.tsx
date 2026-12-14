@@ -17,7 +17,8 @@ import { Button } from "@/components/ui/button";
 
 const PWA_URL = "https://biratbazaar.expo.app/";
 const APK_URL =
-  process.env.NEXT_PUBLIC_ANDROID_APK_URL || "/downloads/biratbazaar.apk";
+  process.env.NEXT_PUBLIC_ANDROID_APK_URL ||
+  "https://himalayancrm.sgp1.cdn.digitaloceanspaces.com/biratbazaar.apk";
 
 type PlatformTarget =
   | "ios-safari"
@@ -189,6 +190,36 @@ function StepItem({
   );
 }
 
+function QrCodeBlock({
+  src,
+  alt,
+  title,
+  description,
+}: {
+  src: string;
+  alt: string;
+  title: string;
+  description: React.ReactNode;
+}) {
+  return (
+    <div className="flex flex-col sm:flex-row items-center gap-4 rounded-xl border border-gray-100 bg-gray-50/70 p-4">
+      <div className="shrink-0 rounded-xl border border-gray-200 bg-white p-2.5 shadow-xs">
+        <img
+          src={src}
+          alt={alt}
+          width={176}
+          height={176}
+          className="h-44 w-44 object-contain"
+        />
+      </div>
+      <div className="space-y-1 text-center sm:text-left">
+        <p className="text-sm font-semibold text-gray-900">{title}</p>
+        <p className="text-xs text-gray-500 leading-relaxed">{description}</p>
+      </div>
+    </div>
+  );
+}
+
 function AndroidCard() {
   return (
     <section className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 sm:p-7 space-y-6">
@@ -221,6 +252,19 @@ function AndroidCard() {
           </a>
         </Button>
       </div>
+
+      <QrCodeBlock
+        src="/apkqr.png"
+        alt="QR code to download BiratBazar Android APK"
+        title="Scan to Download APK"
+        description={
+          <>
+            Point your Android phone camera at this QR code to download{" "}
+            <span className="font-medium text-gray-700">BiratBazar.apk</span>{" "}
+            directly.
+          </>
+        }
+      />
 
       <div className="space-y-3 pt-4 border-t border-gray-100">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
@@ -294,6 +338,21 @@ function IosSafariCard({
           )}
         </Button>
       </div>
+
+      <QrCodeBlock
+        src="/iosqr.png"
+        alt="QR code to open BiratBazar Web App on iPhone"
+        title="Scan to Open Web App"
+        description={
+          <>
+            Point your iPhone camera at this QR code to open{" "}
+            <span className="font-medium text-gray-700">
+              biratbazaar.expo.app
+            </span>{" "}
+            in Safari.
+          </>
+        }
+      />
 
       <div className="space-y-3 pt-4 border-t border-gray-100">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
@@ -370,6 +429,21 @@ function IosChromeCard({
           </a>
         </Button>
       </div>
+
+      <QrCodeBlock
+        src="/iosqr.png"
+        alt="QR code to open BiratBazar Web App in Safari on iPhone"
+        title="Scan to Open in Safari"
+        description={
+          <>
+            Point your iPhone camera at this QR code to open{" "}
+            <span className="font-medium text-gray-700">
+              biratbazaar.expo.app
+            </span>{" "}
+            directly in Safari.
+          </>
+        }
+      />
 
       <div className="space-y-3 pt-4 border-t border-gray-100">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400">
