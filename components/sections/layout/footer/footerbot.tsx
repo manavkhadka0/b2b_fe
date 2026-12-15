@@ -72,6 +72,14 @@ const Footerbot = () => {
                     How to Apply
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href="/download"
+                    className="text-gray-200 hover:text-white transition-colors"
+                  >
+                    Download App
+                  </Link>
+                </li>
               </ul>
             </div>
 
@@ -166,7 +174,7 @@ const Footerbot = () => {
         <div className="mt-8 border-t border-white/20 pt-4 container mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
           {/* Left - Copyright */}
           <p className="text-gray-300 text-sm">
-            © 2025 B2B Birat Bazaar. All rights reserved.
+            © {new Date().getFullYear()} B2B Birat Bazaar. All rights reserved.
           </p>
 
           {/* Right - Social Icons */}
