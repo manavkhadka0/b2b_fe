@@ -126,6 +126,8 @@ export function DefaultNav() {
     { label: t("navigation.contact"), href: "/contacts" },
     { label: t("navigation.howToApply"), href: "/howtoapply" },
     { label: "Newsletter", href: "/newsletter" },
+    { label: "Business Health Check-up", href: "/business-health-checkup" },
+    { label: "Q-HESF", href: "/q-hesf" },
   ];
 
   const mdmuNavItems = [
@@ -137,7 +139,9 @@ export function DefaultNav() {
   const isMoreActive =
     pathname === "/contacts" ||
     pathname === "/howtoapply" ||
-    pathname === "/newsletter";
+    pathname === "/newsletter" ||
+    pathname === "/business-health-checkup" ||
+    pathname === "/q-hesf";
 
   const NavLink = ({
     href,
@@ -241,7 +245,7 @@ export function DefaultNav() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="center"
-                  className="w-48"
+                  className="w-56"
                   onMouseEnter={() => {
                     if (mdmuLeaveTimeoutRef.current) {
                       clearTimeout(mdmuLeaveTimeoutRef.current);
@@ -308,7 +312,7 @@ export function DefaultNav() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="center"
-                  className="w-48"
+                  className="w-56"
                   onMouseEnter={() => {
                     if (moreLeaveTimeoutRef.current) {
                       clearTimeout(moreLeaveTimeoutRef.current);
