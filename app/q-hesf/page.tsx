@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Access the Q-HESF platform for Quality, Health, Environment, Safety, and compliance management.",
 };
 
-const EXTERNAL_URL = "https://qhsef-demo.vercel.app/";
+const EXTERNAL_URL = "https://qhsef.cimbusinessclinic.com/";
 
 const PILLARS = [
   {
@@ -225,4 +225,3 @@ export default function QHesfPage() {
     </main>
   );
 }
-

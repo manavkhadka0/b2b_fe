@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     "Evaluate your enterprise's financial, operational, market, and compliance readiness with the CIM Business Health Check-up tool.",
 };
 
-const EXTERNAL_URL = "https://cim-v0-1.vercel.app/";
+const EXTERNAL_URL = "https://cimbusinessclinic.com/";
 
 const ASSESSMENT_AREAS = [
   {
@@ -92,14 +92,13 @@ export default function BusinessHealthCheckupPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]">
-              Business Health{" "}
-              <span className="text-blue-800">Check-up</span>
+              Business Health <span className="text-blue-800">Check-up</span>
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
               Get a clear snapshot of your business performance across finance,
-              operations, market readiness, and governance—and discover practical
-              ways to strengthen your enterprise.
+              operations, market readiness, and governance—and discover
+              practical ways to strengthen your enterprise.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -226,4 +225,3 @@ export default function BusinessHealthCheckupPage() {
     </main>
   );
 }
-
